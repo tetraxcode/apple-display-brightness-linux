@@ -45,6 +45,7 @@ class XdrBrightnessSlider extends QuickSettings.QuickSlider {
         });
         this.slider.accessible_name = 'Apple display brightness';
         this._helper = helper;
+        this._osdIcon = new Gio.ThemedIcon({name: "display-brightness-symbolic"});
         this._cancellable = new Gio.Cancellable();
         this._writeSource = 0;
         this._retrySource = 0;
@@ -128,7 +129,7 @@ class XdrBrightnessSlider extends QuickSettings.QuickSlider {
             return false;
         this.slider.value = Math.max(0, Math.min(1, this.slider.value + percent / 100));
         Main.osdWindowManager.show(
-            -1, "display-brightness-symbolic", "Apple Display Brightness",
+            -1, this._osdIcon, "Apple Display Brightness",
             this.slider.value);
         return true;
     }

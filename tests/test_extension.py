@@ -27,6 +27,7 @@ class ExtensionPackagingTests(unittest.TestCase):
         schema = (ROOT / "extension/schemas/org.gnome.shell.extensions.xdr-brightness.gschema.xml").read_text()
         self.assertIn("addKeybinding", source)
         self.assertIn("removeKeybinding", source)
+        self.assertIn("new Gio.ThemedIcon", source)
         self.assertIn("XF86MonBrightnessUp", schema)
         self.assertIn("XF86MonBrightnessDown", schema)
 
