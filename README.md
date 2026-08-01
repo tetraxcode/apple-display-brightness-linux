@@ -30,8 +30,23 @@ control.
 
 ## Install on Ubuntu 24.04+
 
+Open a terminal and install the required tools:
+
 ```sh
-sudo apt install build-essential gnome-shell-extension-manager
+sudo apt update
+sudo apt install git build-essential gnome-shell-extension-manager
+```
+
+Clone the project and enter its directory:
+
+```sh
+git clone https://github.com/tetraxcode/apple-display-brightness-linux.git
+cd apple-display-brightness-linux
+```
+
+Build, test, and install the hardware helper and GNOME extension:
+
+```sh
 make check
 sudo make install-helper
 make install-extension
@@ -39,19 +54,45 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=usbmisc
 ```
 
-Log out and back in once, then enable the extension:
+Log out of Ubuntu and log back in. Then enable the extension:
 
 ```sh
 gnome-extensions enable xdr-brightness@synthrails.dev
 ```
 
-Open the system menu at the right side of the top bar. The Apple display
-slider appears beside the built-in brightness and volume controls. It is
-hidden when no supported display is available.
+## Use
 
-The keyboard brightness up/down keys control the Apple display in 5% steps
-and show GNOME’s brightness on-screen display. The bindings are only active
-while the extension is enabled.
+Open the system menu at the right side of the top bar. The Apple display
+brightness slider appears with the built-in sound and brightness controls. It
+is hidden when no supported display is connected.
+
+The keyboard brightness up/down keys adjust the Apple display in 5% steps and
+show GNOME’s brightness on-screen display.
+
+## Update
+
+From the cloned repository directory:
+
+```sh
+git pull --ff-only
+make check
+sudo make install-helper
+make install-extension
+```
+
+Log out and back in to load the updated extension.
+
+## Uninstall
+
+```sh
+gnome-extensions disable xdr-brightness@synthrails.dev
+rm -rf ~/.local/share/gnome-shell/extensions/xdr-brightness@synthrails.dev
+sudo rm -f /usr/local/bin/xdr-brightnessctl
+sudo rm -f /etc/udev/rules.d/60-apple-xdr-brightness.rules
+sudo udevadm control --reload-rules
+```
+
+Log out and back in to finish removing the extension.
 
 ## Diagnose
 
