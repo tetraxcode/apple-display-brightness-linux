@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.xdr-brightness" path="/org/gnome/shell/extensions/xdr-brightness/">
+    <key name="brightness-up" type="as">
+      <default>['XF86MonBrightnessUp']</default>
+      <summary>Increase display brightness</summary>
+    </key>
+    <key name="brightness-down" type="as">
+      <default>['XF86MonBrightnessDown']</default>
+      <summary>Decrease display brightness</summary>
+    </key>
+    <key name="brightness-step" type="u">
+      <range min="1" max="25"/>
+      <default>5</default>
+      <summary>Brightness adjustment step in percent</summary>
+    </key>
+  </schema>
+</schemalist>

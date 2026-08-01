@@ -1,0 +1,9 @@
+{
+  "uuid": "xdr-brightness@synthrails.dev",
+  "name": "Apple Display Brightness",
+  "description": "Adds a Quick Settings brightness slider for Apple Pro Display XDR and Studio Display.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.xdr-brightness",
+  "url": "https://github.com/tetraxcode/apple-display-brightness-linux",
+  "version": 3
+}

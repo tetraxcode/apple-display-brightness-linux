@@ -1,0 +1,4 @@
+# Apple Pro Display XDR and Apple Studio Display brightness HID interfaces.
+# logind grants the active local desktop user access without a world-writable node.
+KERNEL=="hiddev*", SUBSYSTEM=="usbmisc", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="9243", TAG+="uaccess"
+KERNEL=="hiddev*", SUBSYSTEM=="usbmisc", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="1114", TAG+="uaccess"
