@@ -14,5 +14,17 @@
       <default>5</default>
       <summary>Brightness adjustment step in percent</summary>
     </key>
+    <key name="system-shortcuts-overridden" type="b">
+      <default>false</default>
+      <summary>Whether GNOME's original brightness shortcuts are saved</summary>
+    </key>
+    <key name="saved-system-brightness-up" type="as">
+      <default>[]</default>
+      <summary>Original GNOME brightness-up shortcuts</summary>
+    </key>
+    <key name="saved-system-brightness-down" type="as">
+      <default>[]</default>
+      <summary>Original GNOME brightness-down shortcuts</summary>
+    </key>
   </schema>
 </schemalist>

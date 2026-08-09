@@ -67,7 +67,9 @@ brightness slider appears with the built-in sound and brightness controls. It
 is hidden when no supported display is connected.
 
 The keyboard brightness up/down keys adjust the Apple display in 5% steps and
-show GNOME’s brightness on-screen display.
+show GNOME’s brightness on-screen display. While enabled, the extension takes
+ownership of GNOME's display-brightness shortcuts and restores the original
+bindings when disabled.
 
 ## Update
 

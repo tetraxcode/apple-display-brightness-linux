@@ -10,6 +10,9 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const WRITE_DELAY_MS = 16;
 const RETRY_SECONDS = 5;
+const MEDIA_KEYS_SCHEMA = 'org.gnome.settings-daemon.plugins.media-keys';
+const SYSTEM_BRIGHTNESS_UP = 'screen-brightness-up-static';
+const SYSTEM_BRIGHTNESS_DOWN = 'screen-brightness-down-static';
 
 function runHelper(helper, args, cancellable, callback) {
     let process;
@@ -163,8 +166,40 @@ export default class XdrBrightnessExtension extends Extension {
         this._indicator = new XdrIndicator(helper);
         Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicator, 2);
         this._settings = this.getSettings("org.gnome.shell.extensions.xdr-brightness");
+        this._mediaKeysSettings = new Gio.Settings({schema_id: MEDIA_KEYS_SCHEMA});
+        this._claimBrightnessKeys();
         this._addKeybinding("brightness-up", 1);
         this._addKeybinding("brightness-down", -1);
+    }
+
+    _claimBrightnessKeys() {
+        if (!this._settings.get_boolean('system-shortcuts-overridden')) {
+            this._settings.set_strv(
+                'saved-system-brightness-up',
+                this._mediaKeysSettings.get_strv(SYSTEM_BRIGHTNESS_UP));
+            this._settings.set_strv(
+                'saved-system-brightness-down',
+                this._mediaKeysSettings.get_strv(SYSTEM_BRIGHTNESS_DOWN));
+            this._settings.set_boolean('system-shortcuts-overridden', true);
+        }
+
+        // GNOME Settings Daemon otherwise races this extension for the same
+        // accelerators. Clearing its bindings makes ownership deterministic.
+        this._mediaKeysSettings.set_strv(SYSTEM_BRIGHTNESS_UP, []);
+        this._mediaKeysSettings.set_strv(SYSTEM_BRIGHTNESS_DOWN, []);
+    }
+
+    _restoreBrightnessKeys() {
+        if (!this._settings?.get_boolean('system-shortcuts-overridden'))
+            return;
+
+        this._mediaKeysSettings.set_strv(
+            SYSTEM_BRIGHTNESS_UP,
+            this._settings.get_strv('saved-system-brightness-up'));
+        this._mediaKeysSettings.set_strv(
+            SYSTEM_BRIGHTNESS_DOWN,
+            this._settings.get_strv('saved-system-brightness-down'));
+        this._settings.set_boolean('system-shortcuts-overridden', false);
     }
 
     _addKeybinding(name, direction) {
@@ -180,8 +215,10 @@ export default class XdrBrightnessExtension extends Extension {
     disable() {
         Main.wm.removeKeybinding("brightness-up");
         Main.wm.removeKeybinding("brightness-down");
+        this._restoreBrightnessKeys();
         this._indicator?.destroy();
         this._indicator = null;
+        this._mediaKeysSettings = null;
         this._settings = null;
     }
 }

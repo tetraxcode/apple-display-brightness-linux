@@ -28,8 +28,11 @@ class ExtensionPackagingTests(unittest.TestCase):
         self.assertIn("addKeybinding", source)
         self.assertIn("removeKeybinding", source)
         self.assertIn("new Gio.ThemedIcon", source)
+        self.assertIn("_claimBrightnessKeys", source)
+        self.assertIn("_restoreBrightnessKeys", source)
         self.assertIn("XF86MonBrightnessUp", schema)
         self.assertIn("XF86MonBrightnessDown", schema)
+        self.assertIn("system-shortcuts-overridden", schema)
 
 
 if __name__ == "__main__":
