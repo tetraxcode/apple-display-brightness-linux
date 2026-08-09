@@ -71,6 +71,20 @@ show GNOME’s brightness on-screen display. While enabled, the extension takes
 ownership of GNOME's display-brightness shortcuts and restores the original
 bindings when disabled.
 
+### Keyboard shortcuts
+
+No manual shortcut setup is required. The extension automatically uses the
+keyboard's `XF86MonBrightnessUp` and `XF86MonBrightnessDown` keys.
+
+Do not create GNOME custom shortcuts for these keys. In particular, remove any
+legacy shortcuts that run `asdcontrol`, `xdr-brightnessctl`, or another display
+brightness command. Multiple handlers for the same media keys can overwrite
+one another during login and make only one direction work intermittently.
+
+Legacy shortcuts can be removed under **Settings → Keyboard → View and
+Customize Shortcuts → Custom Shortcuts**. After installing, updating, or
+removing conflicting shortcuts, log out and back in before testing the keys.
+
 ## Update
 
 From the cloned repository directory:
